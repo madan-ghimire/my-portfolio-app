@@ -48,11 +48,12 @@ export const metadata: Metadata = {
     "Node.js Developer Nepal",
     "MERN Stack Developer",
     "SaaS Developer",
+    "Express.js Developer",
+    "PostgreSQL",
     "Prisma ORM",
+    "PERN Stack Developer",
     "Tailwind CSS",
-    // Search-term variants people commonly type
     "Full Stack Developer Nepal",
-    "React Developer Nepal",
   ],
   authors: [
     {
@@ -145,15 +146,21 @@ const jsonLd = {
     "Next.js",
     "TypeScript",
     "Node.js",
+    "Express.js",
+    "PostgreSQL",
+    "Prisma ORM",
+    "REST APIs",
     "JavaScript",
     "Full Stack Development",
-    "Software Engineering",
     "SaaS Development",
-    "Prisma ORM",
-    "Tailwind CSS",
+    "Docker",
+    "AWS",
   ],
-  // TODO (from resume): add your current employer, e.g.
-  // worksFor: { "@type": "Organization", name: "Company Name" },
+  worksFor: { "@type": "Organization", name: "RaraLabs" },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Tribhuvan University",
+  },
 };
 
 export default function RootLayout({
@@ -162,7 +169,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         {/* Geo Tags */}
         <meta name="geo.region" content="NP-03" />
@@ -174,7 +181,7 @@ export default function RootLayout({
         <meta name="profession" content={JOB_TITLE} />
         <meta
           name="specialization"
-          content="React.js, Next.js, TypeScript, Node.js, Express.js"
+          content="React.js, Next.js, TypeScript, Node.js, Express.js, PostgreSQL, Prisma ORM"
         />
         <meta name="experience" content="Full Stack Software Engineering" />
 
@@ -183,7 +190,7 @@ export default function RootLayout({
 
         {/* Favicons */}
         <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="apple-touch-icon" href="/apple-icon.png" />
         <link rel="manifest" href="/manifest.json" />
 
         {/* JSON-LD Structured Data */}

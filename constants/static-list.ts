@@ -369,21 +369,121 @@ export const workPrinciples: WorkPrinciple[] = [
 ];
 
 export const softSkills = [
-  "Problem solving & critical thinking",
+  "Problem solving",
   "Communication & collaboration",
-  "Accountability & ownership",
-  "Adaptability & continuous learning",
+  "Ownership & accountability",
+  "Code reviews & mentoring",
+  "Agile / Scrum",
   "Attention to detail",
-  "Time management & prioritization",
-  "Creativity & innovation",
-  "Clean, secure, scalable code",
-  "Security first: validate & sanitize input",
-  "System design for frontend & backend",
-  "OOP & clean architecture",
-  "AI-assisted delivery, human-reviewed",
-  "Automating repetitive & manual work",
-  "CI/CD & containers for repeatable releases",
+  "Continuous learning",
 ];
+
+/* ---------- Core stack (shown in the hero) ---------- */
+
+export const coreStack = pick(
+  "react",
+  "next",
+  "ts",
+  "node",
+  "express",
+  "postgres",
+  "prisma",
+);
+
+/* ---------- Experience (from the resume) ---------- */
+
+export type Experience = {
+  company: string;
+  role: string;
+  period: string;
+  current?: boolean;
+  summary: string;
+  points: string[];
+  tech: Tech[];
+};
+
+export const experience: Experience[] = [
+  {
+    company: "RaraLabs",
+    role: "React / Next.js Developer",
+    period: "Feb 2026 – Present",
+    current: true,
+    summary:
+      "Frontend for RAPID, an API banking platform that connects banks' core systems to fintechs, ERPs and corporate clients.",
+    points: [
+      "Built type-safe routing with TanStack Router across multiple apps, with REST data loaded through route loaders and actions, plus caching and route-level error handling",
+      "Built an in-house design system of accessible, reusable components on Radix UI, Tailwind CSS and Tailwind Variants",
+      "Built dashboards for payment status, corporate onboarding, API consent management and data visualization",
+      "Improved Core Web Vitals with code splitting, lazy loading, memoization and render profiling",
+    ],
+    tech: pick("react", "ts", "tanstackRouter", "radix", "tailwind", "rest"),
+  },
+  {
+    company: "3ptrades Pvt. Ltd. / xRDigital Inc.",
+    role: "Full Stack Developer",
+    period: "Jan 2024 – Feb 2026",
+    summary:
+      "Full stack work on SaaS products: an aviation PLM platform and an AI-agent fitness booking app.",
+    points: [
+      "Built React, Next.js (SSR/SSG) and TypeScript apps and led frontend architecture decisions",
+      "Built REST APIs with Next.js API routes, Server Actions, Prisma, PostgreSQL and ZenStack access policies",
+      "Built Node.js and Express.js services where AI agents handle bookings, notifications and third-party confirmations, with queue-driven follow-ups and email",
+      "Implemented a JWT access + refresh token flow: access token kept in memory, refresh token in an HttpOnly cookie, automatic refresh through Axios interceptors",
+      "Reviewed code and mentored junior developers",
+    ],
+    tech: pick(
+      "next",
+      "react",
+      "ts",
+      "node",
+      "express",
+      "prisma",
+      "postgres",
+      "tanstackQuery",
+      "zenstack",
+      "jwt",
+    ),
+  },
+  {
+    company: "Podamibe Nepal Pvt. Ltd.",
+    role: "React Developer",
+    period: "Jun 2022 – Nov 2023",
+    summary: "Enterprise dashboards and payment products.",
+    points: [
+      "Built dashboards and enterprise apps with React, Redux Toolkit, RTK Query and MUI",
+      "Turned Figma designs into pixel-perfect, accessible UIs and kept the design system consistent",
+      "Worked in Agile sprints with cross-functional teams",
+    ],
+    tech: pick("react", "redux", "mui", "styled", "scss"),
+  },
+  {
+    company: "Quantum IT Solutions",
+    role: "React Developer",
+    period: "Dec 2020 – Apr 2022",
+    summary: "Single-page apps for e-commerce and e-learning.",
+    points: [
+      "Built component-based SPAs in React and modern JavaScript, integrated with REST APIs",
+      "Built responsive, accessible interfaces with SCSS and Styled Components",
+    ],
+    tech: pick("react", "js", "scss", "styled", "rest"),
+  },
+  {
+    company: "NBIT Pvt. Ltd.",
+    role: ".NET Developer",
+    period: "Feb 2019 – Jan 2020",
+    summary: "Data-driven web apps with ASP.NET Core MVC and SQL.",
+    points: [
+      "Built ASP.NET Core MVC apps with Entity Framework and C#, and wrote optimized SQL queries",
+    ],
+    tech: pick("mssql"),
+  },
+];
+
+export const education = {
+  degree: "BSc in Computer Science & Information Technology (CSIT)",
+  school: "Tribhuvan University, Institute of Science and Technology",
+  period: "2014 – 2018",
+};
 
 /* ---------- Projects ---------- */
 
@@ -412,7 +512,7 @@ export const projectFilters = [
   "Backend",
 ] as const;
 
-export const projects: Project[] = [
+const projectList: Project[] = [
   {
     id: "real-estate",
     title: "Multi-tenant real estate SaaS",
@@ -604,3 +704,20 @@ export const projects: Project[] = [
     links: [],
   },
 ];
+
+// Order shown on the site: work using the target stack (React, Next.js,
+// Node.js, Express, PostgreSQL, Prisma) first.
+const PROJECT_ORDER = [
+  "real-estate",
+  "plm",
+  "blog-cms",
+  "banking",
+  "chat",
+  "smart-gateway",
+  "piiink",
+  "ebidhya",
+];
+
+export const projects: Project[] = [...projectList].sort(
+  (a, b) => PROJECT_ORDER.indexOf(a.id) - PROJECT_ORDER.indexOf(b.id),
+);
