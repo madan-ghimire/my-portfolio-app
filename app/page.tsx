@@ -362,18 +362,14 @@ function Hero() {
             </motion.div>
           </div>
 
-          <motion.div variants={heroChild} className="relative shrink-0">
-            <div
-              aria-hidden="true"
-              className="absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-br from-primary/20 via-transparent to-primary/10 blur-xl"
-            />
-            <div className="relative h-44 w-44 overflow-hidden rounded-2xl border bg-muted shadow-lg md:h-72 md:w-60">
+          <motion.div variants={heroChild} className="shrink-0">
+            <div className="relative h-44 w-44 overflow-hidden rounded-full bg-white shadow-md ring-1 ring-border ring-offset-4 ring-offset-background md:h-60 md:w-60">
               <Image
-                src="/profile.jpg"
+                src="/madan_ghimire.png"
                 alt="Madan Ghimire"
                 fill
                 sizes="(min-width: 768px) 240px, 176px"
-                className="object-cover"
+                className="translate-y-[6%] object-contain"
                 priority
               />
             </div>
@@ -400,7 +396,6 @@ function Hero() {
             })}
           </ul>
         </motion.div>
-
       </motion.div>
     </section>
   );
@@ -410,7 +405,10 @@ function Hero() {
 
 function About() {
   return (
-    <section id="about" className="scroll-mt-20 bg-muted/40 px-4 py-12 md:py-16">
+    <section
+      id="about"
+      className="scroll-mt-20 bg-muted/40 px-4 py-12 md:py-16"
+    >
       <div className="container mx-auto max-w-6xl">
         <SectionHeading eyebrow="About" title="Full stack, product-minded" />
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
@@ -601,7 +599,10 @@ function Skills() {
     active === "All" ? skills : skills.filter((s) => s.category === active);
 
   return (
-    <section id="skills" className="scroll-mt-20 bg-muted/40 px-4 py-16 md:py-20">
+    <section
+      id="skills"
+      className="scroll-mt-20 bg-muted/40 px-4 py-16 md:py-20"
+    >
       <div className="container mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Skills"
@@ -789,7 +790,10 @@ function Projects() {
 
 function Contact() {
   return (
-    <section id="contact" className="scroll-mt-20 bg-muted/40 px-4 py-16 md:py-20">
+    <section
+      id="contact"
+      className="scroll-mt-20 bg-muted/40 px-4 py-16 md:py-20"
+    >
       <div className="container mx-auto max-w-3xl">
         <div className="mb-8 text-center">
           <p className="mb-2 font-mono text-xs font-medium uppercase tracking-widest text-primary/70">
@@ -825,9 +829,7 @@ function Footer() {
     <footer className="border-t py-8">
       <div className="container mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground sm:flex-row">
         <p>© {new Date().getFullYear()} Madan Ghimire</p>
-        <p className="text-xs">
-          Built with Next.js, TypeScript & Tailwind CSS
-        </p>
+        <p className="text-xs">Built with Next.js, TypeScript & Tailwind CSS</p>
         <div className="flex items-center gap-1">
           {[
             { href: GITHUB, label: "GitHub", Icon: Github },

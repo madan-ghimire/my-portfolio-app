@@ -5,9 +5,7 @@ import { useEffect, useRef, useState } from "react";
 /**
  * Portfolio cursor: a precise dot + a softly trailing ring.
  *
- * - Uses `mix-blend-mode: difference` with white, so it is automatically dark
- *   on light backgrounds and light on dark ones. No theme logic needed, and it
- *   stays visible on top of coloured buttons and badges too.
+ * - Emerald green accent; reads well on both light and dark themes.
  * - Ring expands over interactive elements (links, buttons, tabs).
  * - Ring contracts on press.
  * - Native cursor is kept for text inputs and the PDF iframe, where a custom
@@ -21,6 +19,7 @@ const TEXT_INPUT = "input, textarea, [contenteditable='true']";
 
 const RING = 34;
 const DOT = 6;
+const GREEN = "16, 185, 129"; // emerald-500
 
 export default function CustomCursor() {
   const ringRef = useRef<HTMLDivElement>(null);
@@ -96,7 +95,7 @@ export default function CustomCursor() {
       const interactive = !!t.closest(INTERACTIVE);
       targetScale = interactive ? 1.55 : 1;
       ring.style.backgroundColor = interactive
-        ? "rgba(255,255,255,0.18)"
+        ? `rgba(${GREEN}, 0.15)`
         : "transparent";
       dot.style.scale = interactive ? "0" : "1";
     };
@@ -135,7 +134,6 @@ export default function CustomCursor() {
     zIndex: 2147483647,
     borderRadius: "9999px",
     opacity: 0,
-    mixBlendMode: "difference",
     willChange: "transform",
   };
 
@@ -154,7 +152,8 @@ export default function CustomCursor() {
           ...base,
           width: RING,
           height: RING,
-          border: "1.5px solid #fff",
+          border: `1.5px solid rgba(${GREEN}, 0.9)`,
+          boxShadow: `0 0 12px rgba(${GREEN}, 0.25)`,
           backgroundColor: "transparent",
           transition: "opacity 200ms ease, background-color 200ms ease",
         }}
@@ -166,7 +165,7 @@ export default function CustomCursor() {
           ...base,
           width: DOT,
           height: DOT,
-          backgroundColor: "#fff",
+          backgroundColor: `rgb(${GREEN})`,
           transition: "opacity 200ms ease, scale 200ms ease",
         }}
       />
