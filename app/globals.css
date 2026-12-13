@@ -45,24 +45,24 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.995 0.002 264);
+  --foreground: oklch(0.17 0.02 264);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.17 0.02 264);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.17 0.02 264);
+  --primary: oklch(0.48 0.19 268);
+  --primary-foreground: oklch(0.985 0.005 264);
+  --secondary: oklch(0.965 0.008 264);
+  --secondary-foreground: oklch(0.25 0.03 264);
+  --muted: oklch(0.968 0.006 264);
+  --muted-foreground: oklch(0.5 0.02 264);
+  --accent: oklch(0.955 0.02 268);
+  --accent-foreground: oklch(0.3 0.08 268);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: oklch(0.915 0.008 264);
+  --input: oklch(0.915 0.008 264);
+  --ring: oklch(0.6 0.15 268);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -79,24 +79,24 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  --background: oklch(0.14 0.012 264);
+  --foreground: oklch(0.97 0.005 264);
+  --card: oklch(0.185 0.015 264);
+  --card-foreground: oklch(0.97 0.005 264);
+  --popover: oklch(0.185 0.015 264);
+  --popover-foreground: oklch(0.97 0.005 264);
+  --primary: oklch(0.74 0.13 268);
+  --primary-foreground: oklch(0.16 0.03 268);
+  --secondary: oklch(0.25 0.015 264);
+  --secondary-foreground: oklch(0.97 0.005 264);
+  --muted: oklch(0.23 0.014 264);
+  --muted-foreground: oklch(0.7 0.015 264);
+  --accent: oklch(0.27 0.03 268);
+  --accent-foreground: oklch(0.97 0.005 264);
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.62 0.13 268);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -118,5 +118,55 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 25%, transparent);
+  }
+}
+
+@layer components {
+  /* Gradient name with a soft layered drop shadow (drop-shadow works with clipped text) */
+  .text-hero {
+    background-image: linear-gradient(
+      180deg,
+      var(--foreground) 30%,
+      color-mix(in oklch, var(--foreground) 62%, var(--primary))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.06))
+      drop-shadow(0 8px 20px rgb(0 0 0 / 0.08));
+  }
+  .dark .text-hero {
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.5))
+      drop-shadow(0 0 28px color-mix(in oklch, var(--primary) 22%, transparent));
+  }
+
+  /* Card with a hairline gradient edge that lights up on hover */
+  .card-elevated {
+    position: relative;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 4px 16px -6px rgb(0 0 0 / 0.06);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .card-elevated:hover {
+    border-color: color-mix(in oklch, var(--primary) 35%, var(--border));
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 18px 40px -18px color-mix(in oklch, var(--primary) 45%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .card-elevated:hover {
+      transform: translateY(-2px);
+    }
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import {
@@ -83,23 +83,51 @@ function SectionHeading({
   text?: string;
 }) {
   return (
-    <div className="mb-8 sm:mb-10">
-      <p className="mb-2 font-mono text-xs font-medium uppercase tracking-widest text-primary/70">
+    <Reveal className="mb-8 sm:mb-12">
+      <p className="mb-3 flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">
+        <span
+          aria-hidden="true"
+          className="h-px w-8 bg-gradient-to-r from-primary to-primary/0"
+        />
         {eyebrow}
       </p>
-      <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+      <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        {title}
+      </h2>
       {text && (
-        <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
           {text}
         </p>
       )}
-    </div>
+    </Reveal>
+  );
+}
+
+function Reveal({
+  children,
+  className,
+  delay = 0,
+}: {
+  children: ReactNode;
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
 function TechChip({ t }: { t: Tech }) {
   return (
-    <li className="rounded-md bg-muted px-2.5 py-1 font-mono text-xs text-muted-foreground">
+    <li className="rounded-md border border-transparent bg-muted px-2.5 py-1 font-mono text-[11px] text-muted-foreground sm:text-xs">
       {t.name}
     </li>
   );
@@ -144,25 +172,32 @@ function Header() {
           className="flex items-center gap-2 font-semibold"
           onClick={() => setOpen(false)}
         >
-          <span className="grid h-8 w-8 place-items-center rounded-md bg-primary text-sm font-bold text-primary-foreground">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-primary to-primary/70 text-xs font-bold tracking-wide text-primary-foreground shadow-sm shadow-primary/30">
             MG
           </span>
-          <span className="hidden sm:inline">Madan Ghimire</span>
+          <span className="hidden tracking-tight sm:inline">Madan Ghimire</span>
         </a>
 
         <nav className="flex items-center gap-2 sm:gap-4" aria-label="Main">
-          <ul className="hidden gap-1 text-sm md:flex">
+          <ul className="isolate hidden gap-0.5 text-sm md:flex">
             {NAV.map((id) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? "true" : undefined}
-                  className={`rounded-md px-3 py-1.5 capitalize transition-colors hover:text-foreground ${
+                  className={`relative rounded-full px-3.5 py-1.5 capitalize transition-colors hover:text-foreground ${
                     active === id
-                      ? "bg-muted font-medium text-foreground"
+                      ? "font-medium text-foreground"
                       : "text-muted-foreground"
                   }`}
                 >
+                  {active === id && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 -z-10 rounded-full bg-muted ring-1 ring-border"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  )}
                   {id}
                 </a>
               </li>
@@ -262,12 +297,20 @@ function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden px-4 pb-10 pt-12 md:pb-12 md:pt-16"
+      className="relative isolate overflow-hidden px-4 pb-14 pt-14 md:pb-20 md:pt-24"
     >
-      {/* subtle grid backdrop */}
+      {/* subtle grid + ambient glow backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:56px_56px] opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_70%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-primary/15 blur-[120px] dark:bg-primary/20"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 top-24 -z-10 h-72 w-72 rounded-full bg-sky-400/10 blur-[100px]"
       />
 
       <motion.div
@@ -281,7 +324,7 @@ function Hero() {
             {AVAILABILITY && (
               <motion.p
                 variants={heroChild}
-                className="mb-5 inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs font-medium sm:text-sm"
+                className="mb-6 inline-flex items-center gap-2 rounded-full border bg-card/70 px-3.5 py-1.5 text-xs font-medium shadow-sm backdrop-blur sm:text-sm"
               >
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:hidden" />
@@ -293,15 +336,17 @@ function Hero() {
 
             <motion.h1
               variants={heroChild}
-              className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl"
+              className="text-hero pb-1 text-5xl font-bold tracking-[-0.035em] sm:text-6xl md:text-7xl"
             >
               Madan Ghimire
             </motion.h1>
             <motion.p
               variants={heroChild}
-              className="mt-3 text-xl font-semibold text-foreground/90 md:text-2xl"
+              className="mt-4 text-xl font-medium tracking-tight text-foreground/90 md:text-2xl"
             >
-              Full Stack Developer
+              <span className="font-semibold text-primary">
+                Full Stack Developer
+              </span>
               <span className="text-muted-foreground">
                 {" "}
                 · React, Next.js & Node.js
@@ -310,28 +355,33 @@ function Hero() {
 
             <motion.p
               variants={heroChild}
-              className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg"
+              className="mt-5 text-base leading-relaxed text-pretty text-muted-foreground md:text-lg"
             >
               I build fast, type-safe web apps end to end: React and Next.js on
               the frontend, and Node.js, Express, PostgreSQL and Prisma behind
-              them. Over 5+ years I&apos;ve shipped fintech, aviation and SaaS
-              products, and I deploy them with Docker and CI/CD on AWS.
+              them. Over 5+ years I&apos;ve shipped fintech, e-commerce, real
+              estate, aviation and multi-tenant SaaS products, and I deploy them
+              with Docker and CI/CD on AWS.
             </motion.p>
 
             <motion.div
               variants={heroChild}
               className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start"
             >
-              <Button asChild size="lg">
+              <Button
+                asChild
+                size="lg"
+                className="shadow-lg shadow-primary/25 transition-shadow hover:shadow-xl hover:shadow-primary/30"
+              >
                 <a href="#contact">
                   <Mail className="mr-2 h-4 w-4" />
                   Get in touch
                 </a>
               </Button>
-              <Button asChild size="lg" variant="outline">
+              <Button asChild size="lg" variant="outline" className="group">
                 <a href="#projects">
                   View projects
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </a>
               </Button>
             </motion.div>
@@ -363,21 +413,23 @@ function Hero() {
           </div>
 
           <motion.div variants={heroChild} className="shrink-0">
-            <div className="relative h-44 w-44 overflow-hidden rounded-full bg-white shadow-md ring-1 ring-border ring-offset-4 ring-offset-background md:h-60 md:w-60">
+            <div className="relative rounded-full bg-gradient-to-br from-primary via-sky-400/70 to-primary/20 p-[3px] shadow-2xl shadow-primary/25">
+            <div className="relative h-44 w-44 overflow-hidden rounded-full bg-white ring-4 ring-background md:h-64 md:w-64">
               <Image
                 src="/madan_ghimire.png"
                 alt="Madan Ghimire"
                 fill
-                sizes="(min-width: 768px) 240px, 176px"
+                sizes="(min-width: 768px) 256px, 176px"
                 className="translate-y-[6%] object-contain"
                 priority
               />
+            </div>
             </div>
           </motion.div>
         </div>
 
         {/* Core stack */}
-        <motion.div variants={heroChild} className="mt-10 md:mt-12">
+        <motion.div variants={heroChild} className="mt-12 md:mt-16">
           <p className="mb-3 text-center font-mono text-xs uppercase tracking-widest text-muted-foreground md:text-left">
             Core stack
           </p>
@@ -387,7 +439,7 @@ function Hero() {
               return (
                 <li
                   key={t.name}
-                  className="flex items-center gap-2 rounded-lg border bg-card px-3 py-2 text-sm font-medium shadow-sm"
+                  className="flex items-center gap-2 rounded-full border bg-card px-3.5 py-1.5 text-sm font-medium shadow-sm transition-colors hover:border-primary/40"
                 >
                   <Icon className="h-4 w-4" style={{ color: t.color }} />
                   {t.name}
@@ -407,12 +459,12 @@ function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 bg-muted/40 px-4 py-12 md:py-16"
+      className="scroll-mt-20 border-y bg-muted/40 px-4 py-16 md:py-24"
     >
       <div className="container mx-auto max-w-6xl">
         <SectionHeading eyebrow="About" title="Full stack, product-minded" />
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
-          <div className="space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
+          <Reveal className="space-y-4 text-base leading-relaxed text-pretty text-muted-foreground md:text-lg">
             <p>
               I&apos;m a full stack developer who owns features from the
               database to the UI. On the frontend I focus on architecture with
@@ -431,13 +483,15 @@ function About() {
               automate repetitive work, then review the output myself before it
               merges.
             </p>
-          </div>
+          </Reveal>
 
           <ul className="grid gap-3 self-start">
             {workPrinciples.map(({ title, text, icon: Icon }) => (
-              <li key={title} className="rounded-xl border bg-card p-4">
-                <div className="mb-1.5 flex items-center gap-2.5">
-                  <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
+              <li key={title} className="card-elevated p-4 sm:p-5">
+                <div className="mb-1.5 flex items-center gap-3">
+                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary/10 text-primary">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
                   <h3 className="text-sm font-semibold">{title}</h3>
                 </div>
                 <p className="text-sm leading-relaxed text-muted-foreground">
@@ -456,7 +510,7 @@ function About() {
 
 function ExperienceSection() {
   return (
-    <section id="experience" className="scroll-mt-20 px-4 py-16 md:py-20">
+    <section id="experience" className="scroll-mt-20 px-4 py-16 md:py-24">
       <div className="container mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Experience"
@@ -464,13 +518,22 @@ function ExperienceSection() {
           text="5+ years across fintech, aviation SaaS, payments and e-learning."
         />
 
-        <ol className="relative space-y-6 border-l pl-6 sm:pl-8">
+        <ol className="relative space-y-6 border-l border-dashed pl-6 sm:pl-8">
           {experience.map((job) => (
-            <li key={job.company} className="relative">
+            <motion.li
+              key={job.company}
+              className="relative"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            >
               <span
                 aria-hidden="true"
                 className={`absolute -left-[31px] top-6 grid h-3.5 w-3.5 place-items-center rounded-full border-2 bg-background sm:-left-[39px] ${
-                  job.current ? "border-emerald-500" : "border-border"
+                  job.current
+                    ? "border-emerald-500 shadow-[0_0_0_4px] shadow-emerald-500/15"
+                    : "border-border"
                 }`}
               >
                 {job.current && (
@@ -478,16 +541,18 @@ function ExperienceSection() {
                 )}
               </span>
 
-              <article className="rounded-xl border bg-card p-5 shadow-sm sm:p-6">
+              <article className="card-elevated p-5 sm:p-7">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                   <div>
-                    <h3 className="text-lg font-semibold">{job.role}</h3>
-                    <p className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+                    <h3 className="text-lg font-semibold tracking-tight">
+                      {job.role}
+                    </h3>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-sm font-medium text-primary">
                       <Briefcase className="h-3.5 w-3.5" />
                       {job.company}
                     </p>
                   </div>
-                  <p className="shrink-0 font-mono text-xs text-muted-foreground sm:pt-1">
+                  <p className="w-fit shrink-0 rounded-full border bg-muted/60 px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground sm:mt-1">
                     {job.period}
                   </p>
                 </div>
@@ -501,7 +566,7 @@ function ExperienceSection() {
                     <li key={pt} className="flex gap-3">
                       <span
                         aria-hidden="true"
-                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-foreground/50"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60"
                       />
                       <span>{pt}</span>
                     </li>
@@ -517,12 +582,14 @@ function ExperienceSection() {
                   ))}
                 </ul>
               </article>
-            </li>
+            </motion.li>
           ))}
         </ol>
 
-        <div className="mt-8 flex items-start gap-4 rounded-xl border bg-card p-5 sm:p-6">
-          <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+        <div className="card-elevated mt-8 flex items-start gap-4 p-5 sm:p-6">
+          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+            <GraduationCap className="h-5 w-5" />
+          </span>
           <div className="flex flex-1 flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
             <div>
               <h3 className="font-semibold">{education.degree}</h3>
@@ -601,7 +668,7 @@ function Skills() {
   return (
     <section
       id="skills"
-      className="scroll-mt-20 bg-muted/40 px-4 py-16 md:py-20"
+      className="scroll-mt-20 border-y bg-muted/40 px-4 py-16 md:py-24"
     >
       <div className="container mx-auto max-w-6xl">
         <SectionHeading
@@ -669,14 +736,21 @@ function ProjectCard({ p }: { p: Project }) {
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.98 }}
       transition={{ duration: 0.25 }}
-      className={`flex flex-col rounded-xl border bg-card p-5 shadow-sm sm:p-6 ${
+      className={`card-elevated flex flex-col overflow-hidden p-5 sm:p-7 ${
         p.featured ? "md:col-span-2" : ""
       }`}
-      style={p.featured ? { borderColor: `${p.accent}66` } : undefined}
+      style={p.featured ? { borderColor: `${p.accent}55` } : undefined}
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${p.accent}, transparent)`,
+        }}
+      />
       <div className="flex items-start gap-3">
         <span
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-lg"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl ring-1 ring-inset ring-current/15"
           style={{ backgroundColor: `${p.accent}1F`, color: p.accent }}
         >
           <Icon className="h-5 w-5" />
@@ -759,7 +833,7 @@ function Projects() {
     filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="scroll-mt-20 px-4 py-16 md:py-20">
+    <section id="projects" className="scroll-mt-20 px-4 py-16 md:py-24">
       <div className="container mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Projects"
@@ -792,23 +866,26 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-20 bg-muted/40 px-4 py-16 md:py-20"
+      className="scroll-mt-20 border-y bg-muted/40 px-4 py-16 md:py-24"
     >
       <div className="container mx-auto max-w-3xl">
-        <div className="mb-8 text-center">
-          <p className="mb-2 font-mono text-xs font-medium uppercase tracking-widest text-primary/70">
+        <Reveal className="mb-10 text-center">
+          <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.2em] text-primary">
             Contact
           </p>
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             Let&apos;s work together
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-muted-foreground">
             Hiring for a React, Next.js or Node.js role? I&apos;m open to
-            full-time and remote opportunities and usually reply within a day.
+            full-time roles, remote or onsite in Lalitpur and Kathmandu, Nepal,
+            and usually reply within a day.
           </p>
-        </div>
+        </Reveal>
 
-        <ContactForm />
+        <Reveal>
+          <ContactForm />
+        </Reveal>
 
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Button variant="outline" asChild>

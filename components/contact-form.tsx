@@ -80,7 +80,7 @@ export default function ContactForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="rounded-xl border bg-card p-6 text-left shadow-sm"
+      className="rounded-2xl border bg-card p-6 text-left shadow-[0_1px_2px_rgb(0_0_0/0.04),0_20px_50px_-24px_color-mix(in_oklch,var(--primary)_40%,transparent)] sm:p-8"
     >
       <h3 className="mb-5 text-xl font-semibold">Contact form</h3>
 
