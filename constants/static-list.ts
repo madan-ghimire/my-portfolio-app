@@ -521,7 +521,7 @@ const projectList: Project[] = [
     accent: "#0D9488",
     icon: Building2,
     summary:
-      "Property listings and tenant dashboards on a PERN stack. Every tenant's data is isolated, and the backend ships itself to AWS on each push.",
+      "Property listings, a public user portal and tenant dashboards on a PERN stack. Every tenant's data is isolated, and the backend ships itself to AWS on each push.",
     highlights: [
       "Tenant-isolated PostgreSQL data with Prisma ORM v7, layered Express/TypeScript backend and Nodemailer emails",
       "JWT auth with role-based authorization, input validation and data sanitization",
@@ -558,7 +558,12 @@ const projectList: Project[] = [
         kind: "live",
       },
       {
-        label: "API",
+        label: "User portal",
+        href: "https://gharjaggarealty.vercel.app",
+        kind: "live",
+      },
+      {
+        label: "REST API",
         href: "https://madan-realestate-api.duckdns.org/",
         kind: "api",
       },
