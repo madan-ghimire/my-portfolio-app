@@ -553,7 +553,7 @@ const projectList: Project[] = [
     ),
     links: [
       {
-        label: "Live site",
+        label: "Admin Portal",
         href: "https://realestatemdn.netlify.app/",
         kind: "live",
       },
@@ -563,7 +563,7 @@ const projectList: Project[] = [
         kind: "live",
       },
       {
-        label: "REST API",
+        label: "REST API Backend",
         href: "https://madan-realestate-api.duckdns.org/",
         kind: "api",
       },
