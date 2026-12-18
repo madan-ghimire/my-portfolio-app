@@ -559,7 +559,7 @@ const projectList: Project[] = [
       },
       {
         label: "User portal",
-        href: "https://gharjaggarealty.vercel.app",
+        href: "https://gharjaggabazar.vercel.app",
         kind: "live",
       },
       {
